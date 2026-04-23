@@ -1,0 +1,65 @@
+<div id="auth-overlay" class="auth-overlay" aria-modal="true" role="dialog">
+    <div class="auth-card glass">
+        <div class="auth-brand">
+            <i class="fas fa-book-open"></i>
+            <span>ReadLog</span>
+        </div>
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="auth-tab-login">Log in</button>
+            <button type="button" class="auth-tab" id="auth-tab-signup">Sign up</button>
+        </div>
+        <p id="auth-message" class="auth-message" role="status"></p>
+
+        <div id="auth-login-panel">
+            <form id="form-login" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit">Log in</button>
+            </form>
+        </div>
+
+        <div id="auth-signup-panel" class="hidden">
+            <div id="signup-step1">
+                <form id="form-send-otp" class="auth-form">
+                    <p class="auth-sub">We will email you a 6-digit code to verify your address.</p>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Send verification code</button>
+                </form>
+            </div>
+            <div id="signup-step2" class="hidden">
+                <p class="auth-sub">We sent a verification code to your email. Enter the code sent to <strong id="signup-email-display"></strong></p>
+                <p class="auth-otp-timer" id="auth-otp-expiry" aria-live="polite" role="status"></p>
+                <form id="form-complete-signup" class="auth-form">
+                    <div class="form-group">
+                        <label for="signup-name">Display name</label>
+                        <input type="text" id="signup-name" autocomplete="name" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-otp">Verification code</label>
+                        <input type="text" id="signup-otp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+                    </div>
+                    <p class="auth-resend-hint">
+                        <button type="button" class="auth-resend-link" id="signup-resend-otp" disabled>Resend code</button>
+                    </p>
+                    <div class="auth-row-actions">
+                        <button type="button" class="btn btn-secondary" id="signup-back">Back</button>
+                        <button type="submit" class="btn btn-primary auth-submit">Create account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

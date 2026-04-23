@@ -1,0 +1,59 @@
+<section id="add-entry" class="view-section">
+    <h1 id="add-entry-heading" class="page-title">Add New Entry</h1>
+
+    <form id="add-entry-form" class="form-container glass">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" required placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" placeholder="Enter author">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="type">Type *</label>
+                <select id="type" required>
+                    <option value="book">Book</option>
+                    <option value="research_paper">Research Paper</option>
+                    <option value="article">Article</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" placeholder="e.g., Science, Fiction, AI">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="rating">Rating (1-5)</label>
+                <div class="rating-input">
+                    <input type="number" id="rating" min="1" max="5" placeholder="5">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="date_read">Date Read</label>
+                <input type="date" id="date_read">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="tags">Tags (comma separated)</label>
+            <input type="text" id="tags" placeholder="e.g., must-read, javascript, tutorial">
+        </div>
+
+        <div class="form-group">
+            <label for="summary">Summary / Notes</label>
+            <textarea id="summary" rows="5" placeholder="Write your thoughts here..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="add-entry-clear">Clear</button>
+            <button type="submit" id="add-entry-submit" class="btn btn-primary">Save Entry</button>
+        </div>
+    </form>
+</section>
